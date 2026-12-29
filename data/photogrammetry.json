@@ -1,0 +1,86 @@
+{
+ "photos": 103,
+ "table": [
+  {
+   "name": "Software default, no control points",
+   "n": 2,
+   "xy": 34.6,
+   "z": 214.9
+  },
+  {
+   "name": "True RTK accuracy entered",
+   "n": 2,
+   "xy": 9.7,
+   "z": 42.8
+  },
+  {
+   "name": "RTK accuracy and 3 control points",
+   "n": 2,
+   "xy": 6.3,
+   "z": 16.5
+  },
+  {
+   "name": "Same, with shutter correction",
+   "n": 2,
+   "xy": 6.0,
+   "z": 9.7
+  }
+ ],
+ "default_all_five": {
+  "n": 5,
+  "xy": 29.7,
+  "z": 211.0
+ },
+ "rtk_all_five": {
+  "n": 5,
+  "xy": 7.8,
+  "z": 41.4
+ },
+ "leave_one_out": {
+  "n": 5,
+  "xy": 6.5,
+  "z": 11.2,
+  "points": [
+   {
+    "point": 1,
+    "role": "check",
+    "photos": 7,
+    "dx_cm": 3.5,
+    "dy_cm": -6.79,
+    "dz_cm": 2.24
+   },
+   {
+    "point": 2,
+    "role": "check",
+    "photos": 7,
+    "dx_cm": 3.52,
+    "dy_cm": -2.03,
+    "dz_cm": -13.2
+   },
+   {
+    "point": 3,
+    "role": "check",
+    "photos": 7,
+    "dx_cm": -7.37,
+    "dy_cm": 4.1,
+    "dz_cm": -9.96
+   },
+   {
+    "point": 4,
+    "role": "check",
+    "photos": 7,
+    "dx_cm": 6.97,
+    "dy_cm": -3.61,
+    "dz_cm": 13.67
+   },
+   {
+    "point": 5,
+    "role": "check",
+    "photos": 7,
+    "dx_cm": -0.73,
+    "dy_cm": 0.87,
+    "dz_cm": 12.56
+   }
+  ]
+ }
+}

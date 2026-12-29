@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerial image processing for plantations and conservation areas</title>
+<meta name="description" content="Flight planning, photogrammetry with measured error, palm counting, land-use change review, river buffers and fire preparation, built on public imagery.">
+<meta property="og:title" content="Aerial image processing for plantations and conservation areas">
+<meta property="og:description" content="From the flight plan to the field check, with the error of every step.">
+<meta property="og:image" content="https://lesaullianachmadargito.github.io/aerial-image-processing/img/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314253d'/%3E%3Cpath d='M4 8h24M28 8v8H4v8h24' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://lesaullianachmadargito.github.io/">Les' Aullian Achmad Argito</a>
+  <nav aria-label="Sections"><a href="#plan">Flight plan</a><a href="#photos">Photos to maps</a><a href="#palms">Palm count</a><a href="#change">Land change</a><a href="#fire">Fire</a><a href="#files">Files</a></nav>
+</div></header>
+
+<main>
+<div class="hero">
+  <canvas id="hero" width="1764" height="985" role="img" aria-label="Drone photo of a mature oil palm block. Counted crowns are marked with a dot."></canvas>
+  <div class="card"><div class="wrap">
+    <div class="stack"><h1>From the flight plan to the field check</h1>
+      <p class="lead">Aerial images are useful when someone can act on them. This project takes public drone and satellite images through planning, processing, palm counting, land-change review and fire preparation, and reports the error at each step.</p></div>
+    <div class="tally"><output id="heroN">0</output><span id="heroT">palms counted</span><br><button id="replay" type="button">Count again</button></div>
+  </div></div>
+</div>
+
+<section id="plan"><div class="wrap">
+  <div class="head"><h2>Plan the flight for the highest ground</h2>
+    <p class="lead">Overlap is set at take-off level. Where the ground rises, each photo covers less, so overlap drops exactly where the slope is. Move the sliders to see when a plan stops working.</p></div>
+  <div class="two">
+    <div class="stack">
+      <div class="seg" role="group" aria-label="Aircraft" id="craft"><button type="button" data-a="wing" aria-pressed="true">Fixed-wing</button><button type="button" data-a="multi" aria-pressed="false">Multirotor</button></div>
+      <label class="field">Area to map<output id="oArea"></output><input id="iArea" type="range" min="50" max="3000" step="50" value="1000"></label>
+      <label class="field">Pixel size on the ground<output id="oGsd"></output><input id="iGsd" type="range" min="1.5" max="10" step="0.5" value="5"></label>
+      <label class="field">Side overlap<output id="oSide"></output><input id="iSide" type="range" min="50" max="85" step="1" value="65"></label>
+      <label class="field">Hill above take-off point<output id="oRel"></output><input id="iRel" type="range" min="0" max="120" step="5" value="60"></label>
+      <ul class="verdicts" id="verdict" aria-live="polite"></ul>
+    </div>
+    <div class="stack">
+      <svg id="profile" viewBox="0 0 700 300" role="img" aria-label="Side view of the flight over rising ground"></svg>
+      <div class="scroll"><table id="planTable"><caption>What the plan needs</caption><tbody></tbody></table></div>
+      <p class="note">Aircraft figures are typical values for a 42 MP fixed-wing mapper and a 20 MP multirotor. The 120 m limit is from Indonesian regulation PM 63 of 2021 (PKPS Part 107). Flying higher needs approval first. The formulas are tested in <a href="https://github.com/lesaullianachmadargito/aerial-image-processing/blob/main/test/planner.test.js">planner.test.js</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="photos"><div class="wrap">
+  <div class="head"><h2>One setting moved the map by two metres</h2>
+    <p class="lead" id="photoLead"></p></div>
+  <div class="two flip">
+    <figure>
+      <div class="seg" role="group" aria-label="Map to compare with the orthophoto" id="surf"><button type="button" data-s="dsm" aria-pressed="true">Surface</button><button type="button" data-s="dtm" aria-pressed="false">Ground</button><button type="button" data-s="chm" aria-pressed="false">Tree height</button></div>
+      <div class="map swipe" id="swipe" style="--x:50%;margin-top:12px"><img src="img/ortho.jpg" alt="Orthophoto made from 103 drone photos"><img class="top" id="surfImg" src="img/dsm.jpg" alt="Height model of the same area"><div class="edge"></div><span class="tag l">Orthophoto</span><span class="tag r" id="surfTag">Surface model</span><input type="range" min="0" max="100" value="50" aria-label="Move the divider"></div>
+      <ul class="key" id="surfKey"></ul>
+      <figcaption id="photoCap"></figcaption>
+    </figure>
+    <div class="stack">
+      <div class="scroll"><table id="cpTable"><caption>Error at surveyed ground points</caption><thead><tr><th>Setting</th><th>Points checked</th><th>Horizontal</th><th>Vertical</th></tr></thead><tbody></tbody></table></div>
+      <div class="say stack"><h3>What I would put in the procedure</h3>
+        <ol class="plain" id="photoSop"></ol></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="palms"><div class="wrap">
+  <div class="head"><h2>Count palms, then prove the count</h2><p class="lead" id="palmLead"></p></div>
+  <div class="two flip">
+    <figure>
+      <div class="seg" role="group" aria-label="Test tile" id="tileSeg"></div>
+      <div class="map" id="tiles" style="margin-top:12px"></div>
+      <ul class="key"><li><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#14253d" stroke-width="2"/></svg>Counted and labelled</li><li><svg width="16" height="16"><path d="M3 3l10 10M13 3L3 13" stroke="#ff9d00" stroke-width="3"/></svg>Counted, no label</li><li><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#ff2d9b" stroke-width="3"/></svg>Labelled, missed</li></ul>
+      <figcaption>Tiles from plantation blocks that were not used for training. Each tile is 26 x 26 m.</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="scroll"><table id="palmTable"><caption>Result on the test blocks</caption><tbody></tbody></table></div>
+      <div class="say stack"><h3>What the errors were</h3><div id="palmLimits" class="stack"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="change"><div class="wrap">
+  <div class="head"><h2 id="changeH"></h2><p class="lead" id="changeLead"></p></div>
+  <div class="two flip">
+    <figure>
+      <div class="seg" role="group" aria-label="Satellite image" id="yearSeg"><button type="button" data-y="2018" aria-pressed="false">February 2018</button><button type="button" data-y="2026" aria-pressed="true">March 2026</button></div>
+      <div class="map" id="landMap" style="margin-top:12px"><img id="s2" src="img/s2_2026.jpg" alt="Sentinel-2 image of a river landscape with plantation blocks, villages and forest" width="1112" height="1106"><img id="lyLoss" class="px" src="img/loss_periods.png" alt=""><img id="lyRiver" class="px" src="img/river_buffer.png" alt="" hidden><svg id="lySites" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div>
+      <div class="checks" style="margin-top:10px"><label><input type="checkbox" id="cLoss" checked>Tree cover lost, by period</label><label><input type="checkbox" id="cRiver">River and 100 m buffer</label><label><input type="checkbox" id="cSites">Sites to inspect</label></div>
+      <ul class="key" id="lossKey"></ul>
+      <figcaption>33 x 33 km, a lowland river landscape in Central Kalimantan. No concession boundary or company name is used.</figcaption>
+    </figure>
+    <div class="stack">
+      <div class="scroll"><table id="periodTable"><caption>Tree cover lost, in hectares</caption><thead><tr><th>Review period</th><th>All land</th><th>In river buffer</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">Periods follow the RSPO guidance for land-use change analysis (March 2017). The rules for each period differ, so the date of clearing matters as much as the area. 2014 straddles two periods and needs a dated image.</p>
+      <div class="scroll"><table id="siteTable"><caption>First take-off points to visit</caption><thead><tr><th>Stop</th><th class="l">Grid</th><th>Sites</th><th>Area (ha)</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="siteNote"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="fire"><div class="wrap">
+  <div class="head"><h2 id="fireH"></h2><p class="lead" id="fireLead"></p></div>
+  <div class="two">
+    <div class="stack">
+      <div class="scroll"><table id="fireTable"><caption>Share of fire detections inside the 20% of land ranked highest</caption><thead><tr><th>Test year</th><th>Detections</th><th>Model</th><th>Past fires only</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">Each year was predicted only from records that existed before it began. Cells are 480 m.</p>
+      <div class="scroll"><table id="fireYears"><caption>Detections per year</caption><tbody></tbody></table></div>
+    </div>
+    <figure><div class="map"><img src="img/s2_2026.jpg" alt="Same landscape with fire ranking" loading="lazy" width="1112" height="1106"><img class="px" src="img/fire_2023.png" alt=""><svg id="firePts" preserveAspectRatio="none"></svg></div>
+      <ul class="key"><li><i style="background:#bd0026"></i>Highest 5%</li><li><i style="background:#f03b20"></i>Next 15%</li><li><i style="background:#feb24c"></i>Next 20%</li><li><svg width="16" height="16"><circle cx="8" cy="8" r="5" fill="#fff" stroke="#14253d" stroke-width="2"/></svg>Fire detected in 2023</li></ul>
+      <figcaption>Ranking made from data up to 2022, with the fires that followed.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="files"><div class="wrap">
+  <div class="head"><h2>Files a survey desk can use</h2></div>
+  <ul class="files">
+    <li><a href="files/aerial-operations.xlsx" download>Operations workbook (Excel)</a><span id="xlNote"></span></li>
+    <li><a href="files/aerial-image-report.pdf">Report (PDF)</a><span>The same results in a form that can be printed or sent.</span></li>
+    <li><a href="data/inspection_list.csv" download>Inspection list (CSV)</a><span id="csvNote"></span></li>
+    <li><a href="https://github.com/lesaullianachmadargito/aerial-image-processing">Code and method (GitHub)</a><span>Python scripts numbered in running order, planner formulas and tests.</span></li>
+  </ul>
+  <div class="two" style="margin-top:46px">
+    <div class="stack"><h3>Limits</h3><ul class="plain" id="limits"></ul></div>
+    <div class="stack"><h3>Data and credits</h3><ul class="plain">
+      <li>Drone photos for photogrammetry: <a href="https://github.com/OpenDroneMap/odm_data_helenenschacht">Helenenschacht dataset</a>, OpenDroneMap, GPL-3.0. Orthophoto and height images here are derived from it and keep that licence.</li>
+      <li>Palm training and test tiles: <a href="https://doi.org/10.17632/s23jvbpnr3.2">UAV RGB oil palm dataset</a>, Mimboro and others, Bina Nusantara University, CC BY 4.0.</li>
+      <li>Palm block in the header: Mohamad Azuwan Mohd Ibrahim, <a href="https://openaerialmap.org/">OpenAerialMap</a>, CC BY 4.0. Colour unchanged, resolution reduced.</li>
+      <li>Tree cover: Hansen, UMD, Google, USGS, NASA, version 1.13, CC BY 4.0. Oil palm planting year: <a href="https://doi.org/10.5281/zenodo.11034131">Descals and others 2024</a>, CC BY 4.0. Surface water: EC JRC and Google.</li>
+      <li>Contains modified Copernicus Sentinel data 2018 and 2026. Terrain: Copernicus DEM. Fires: NASA FIRMS, VIIRS S-NPP. Rivers, roads and villages: OpenStreetMap contributors, ODbL.</li>
+      <li>Typeface: B612, drawn for aircraft cockpit screens, SIL Open Font License.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Les' Aullian Achmad Argito, Agricultural Engineering, Universitas Gadjah Mada. <a href="https://lesaullianachmadargito.github.io/">More projects</a></div></footer>
+<script src="planner.js"></script><script src="profile.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

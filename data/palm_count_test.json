@@ -1,0 +1,27 @@
+{
+ "tp": 497,
+ "fp": 139,
+ "fn": 143,
+ "precision": 0.7814,
+ "recall": 0.7766,
+ "f1": 0.779,
+ "counted": 636,
+ "labelled": 640,
+ "tiles": 118,
+ "threshold": 0.35,
+ "count_error_pct": -0.62,
+ "mean_abs_error_per_tile": 0.78,
+ "seconds_per_ha": 0.64,
+ "parameters": 664521,
+ "validation": {
+  "thr": 0.35,
+  "tp": 689,
+  "fp": 35,
+  "fn": 70,
+  "precision": 0.9517,
+  "recall": 0.9078,
+  "f1": 0.9292,
+  "counted": 724,
+  "labelled": 759
+ }
+}

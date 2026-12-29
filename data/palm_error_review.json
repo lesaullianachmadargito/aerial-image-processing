@@ -1,0 +1,46 @@
+{
+ "tolerance_m": {
+  "1.5": {
+   "tp": 497,
+   "fp": 139,
+   "fn": 143,
+   "f1": 0.779
+  },
+  "2.0": {
+   "tp": 551,
+   "fp": 85,
+   "fn": 89,
+   "f1": 0.864
+  },
+  "2.5": {
+   "tp": 566,
+   "fp": 70,
+   "fn": 74,
+   "f1": 0.887
+  },
+  "3.0": {
+   "tp": 571,
+   "fp": 65,
+   "fn": 69,
+   "f1": 0.895
+  }
+ },
+ "found": {
+  "healthy": [
+   500,
+   511
+  ],
+  "sick": [
+   51,
+   61
+  ]
+ },
+ "same_palm_label_off_centre": 74,
+ "extra": 65,
+ "extra_near_edge": 36,
+ "missed": 69,
+ "missed_near_edge": 48,
+ "extra_shadow": 19,
+ "extra_debris": 3,
+ "extra_palm_without_label": 43
+}

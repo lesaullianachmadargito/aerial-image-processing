@@ -1,0 +1,64 @@
+rank,grid_2km,take_off_stop,area_ha,year_of_change,ndvi_2026,newest_clear_image,clear_view_share,share_on_palm_planted_before_2014,question_for_the_pilot,score
+1,K13,4,9.3,2023,0.37,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",92.8
+2,K14,2,5.7,2025,0.5,2026-09-14,0.98,0.0,Regrowth: is it native cover or a crop?,88.8
+3,K02,7,9.3,2023,0.5,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,83.0
+4,J16,1,7.7,2024,0.56,2026-09-14,0.85,0.0,Regrowth: is it native cover or a crop?,81.4
+5,I08,3,5.6,2021,0.52,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,75.8
+6,I07,3,2.5,2023,0.31,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",69.3
+7,K17,1,2.9,2025,0.51,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,67.0
+8,K14,2,3.3,2025,0.58,2026-09-14,0.95,0.0,Regrowth: is it native cover or a crop?,65.8
+9,I08,3,2.0,2025,0.41,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",65.5
+10,K14,2,1.7,2024,0.36,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",63.4
+11,J16,1,3.2,2023,0.55,2026-09-14,0.97,0.0,Regrowth: is it native cover or a crop?,61.3
+12,K04,6,1.8,2023,0.38,2026-09-19,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",60.0
+13,J17,1,1.6,2025,0.43,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",60.0
+14,H12,5,0.9,2025,0.31,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",59.0
+15,J07,8,1.9,2025,0.5,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,57.8
+16,K14,2,2.8,2025,0.62,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,57.8
+17,K16,1,3.1,2023,0.59,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,57.3
+18,H10,10,1.1,2025,0.4,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",57.2
+19,K17,1,1.1,2025,0.41,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",56.5
+20,J14,4,1.9,2025,0.56,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,53.2
+21,K14,2,1.4,2023,0.42,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",53.0
+22,I07,3,0.8,2023,0.32,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",52.3
+23,J14,4,3.1,2022,0.62,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,52.2
+24,I08,3,2.3,2023,0.56,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,51.5
+25,J16,1,2.8,2025,0.72,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,50.2
+26,I13,5,0.9,2024,0.43,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",50.1
+27,J16,1,0.9,2025,0.49,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",48.5
+28,J13,4,1.3,2025,0.56,2026-08-05,1.0,0.0,Regrowth: is it native cover or a crop?,47.2
+29,I08,3,1.8,2022,0.52,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,46.7
+30,J16,1,1.1,2022,0.46,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",44.2
+31,J15,11,0.8,2023,0.46,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",44.0
+32,K15,2,2.0,2025,0.7,2026-08-05,1.0,0.0,Regrowth: is it native cover or a crop?,43.8
+33,I08,3,1.4,2023,0.55,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,43.3
+34,K04,6,2.2,2022,0.63,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,42.4
+35,K04,6,2.4,2022,0.66,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,42.2
+36,J16,1,0.9,2024,,,0.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",41.1
+37,I09,12,0.9,2024,0.57,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,39.6
+38,H12,5,1.0,2019,0.4,2026-09-14,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",39.1
+39,I13,5,0.6,2023,0.5,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,39.0
+40,I07,3,0.9,2022,0.51,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,38.4
+41,J05,9,1.7,2019,0.51,2026-09-19,1.0,0.05,Regrowth: is it native cover or a crop?,37.9
+42,K17,13,1.4,2023,0.64,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,36.5
+43,K13,4,2.0,2019,0.57,2026-09-14,0.82,0.0,Regrowth: is it native cover or a crop?,36.4
+44,J13,4,0.9,2025,0.66,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,35.8
+45,K15,2,0.8,2023,0.58,2026-08-05,1.0,0.0,Regrowth: is it native cover or a crop?,35.0
+46,I13,5,1.8,2019,0.57,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,34.4
+47,K15,2,2.3,2022,0.76,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,34.4
+48,J13,4,0.6,2025,0.66,2026-07-11,0.71,0.0,Regrowth: is it native cover or a crop?,32.8
+49,I12,5,1.3,2021,0.61,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,32.1
+50,J13,4,0.5,2025,0.68,2026-07-11,1.0,0.0,Regrowth: is it native cover or a crop?,30.2
+51,K04,6,0.6,2024,0.66,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,29.9
+52,K05,9,0.7,2019,0.49,2026-09-19,1.0,0.0,"Bare ground: what cleared it, and is water carrying soil to the river?",29.4
+53,K15,2,1.3,2019,0.58,2026-08-05,1.0,0.0,Regrowth: is it native cover or a crop?,28.6
+54,K04,6,0.5,2022,0.62,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,26.2
+55,I13,14,0.6,2025,0.77,2026-07-11,1.0,0.0,Regrowth: is it native cover or a crop?,26.0
+56,K15,2,1.1,2019,0.64,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,22.1
+57,K06,8,0.9,2019,0.62,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,21.6
+58,J16,1,0.8,2022,0.73,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,20.9
+59,J13,4,0.6,2023,0.82,2026-08-05,1.0,0.0,Regrowth: is it native cover or a crop?,20.3
+60,J04,6,0.6,2019,0.62,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,18.6
+61,K14,2,0.7,2022,0.84,2026-09-14,1.0,0.0,Regrowth: is it native cover or a crop?,18.4
+62,K04,6,0.6,2019,0.65,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,16.4
+63,K02,7,0.6,2019,0.67,2026-09-19,1.0,0.0,Regrowth: is it native cover or a crop?,14.9

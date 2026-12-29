@@ -1,0 +1,79 @@
+{
+ "cell_m": 480,
+ "detections": {
+  "2012": 63,
+  "2013": 104,
+  "2014": 12,
+  "2015": 111,
+  "2016": 40,
+  "2017": 6,
+  "2018": 26,
+  "2019": 407,
+  "2020": 3,
+  "2021": 4,
+  "2022": 9,
+  "2023": 113,
+  "2024": 14,
+  "2025": 15
+ },
+ "tests": [
+  {
+   "test_year": 2018,
+   "trained_on": "2014-2017",
+   "hotspots": 26,
+   "burnt_cells": 24,
+   "cells": 4759,
+   "auc_model": 0.607,
+   "auc_past_fires_only": 0.817,
+   "top20_model": 26.9,
+   "top20_past_fires_only": 68.2
+  },
+  {
+   "test_year": 2019,
+   "trained_on": "2014-2018",
+   "hotspots": 407,
+   "burnt_cells": 210,
+   "cells": 4759,
+   "auc_model": 0.836,
+   "auc_past_fires_only": 0.723,
+   "top20_model": 65.8,
+   "top20_past_fires_only": 60.0
+  },
+  {
+   "test_year": 2023,
+   "trained_on": "2014-2022",
+   "hotspots": 113,
+   "burnt_cells": 82,
+   "cells": 4759,
+   "auc_model": 0.772,
+   "auc_past_fires_only": 0.747,
+   "top20_model": 58.4,
+   "top20_past_fires_only": 51.4
+  },
+  {
+   "test_year": 2024,
+   "trained_on": "2014-2023",
+   "hotspots": 14,
+   "burnt_cells": 11,
+   "cells": 4759,
+   "auc_model": 0.826,
+   "auc_past_fires_only": 0.737,
+   "top20_model": 64.3,
+   "top20_past_fires_only": 57.1
+  }
+ ],
+ "weights_2026": {
+  "tree cover left": 0.822,
+  "cover lost since 2000": 0.772,
+  "cover lost in last 3 years": 0.389,
+  "forest edge": 0.229,
+  "distance to road": 0.307,
+  "distance to village": 0.216,
+  "distance to canal": -0.361,
+  "distance to river": -0.419,
+  "elevation": -0.174,
+  "height above local low ground": -0.157,
+  "years with fire": 0.007,
+  "fires nearby": -0.026
+ }
+}
